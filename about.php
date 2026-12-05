@@ -11,7 +11,7 @@ pagehero('Our story', 'A place for learning to take root.', 'Education, technolo
         <span class="eyebrow">About Okela</span>
         <h2>Who we are</h2>
         <p><?=nl2br(h($c['about']??''))?></p>
-        <a class="btn" href="programs.php">Explore our programs <span aria-hidden="true">→</span></a>
+        <a class="btn" href="programs.php">Explore our programs</a>
       </div>
       <div class="about-intro-image">
         <img src="uploads/WhatsApp Image 2026-11-20 at 17.44.22.jpeg" alt="Okela community members sharing a moment at the centre" loading="lazy">
@@ -21,18 +21,16 @@ pagehero('Our story', 'A place for learning to take root.', 'Education, technolo
 
   <section class="about-values">
     <div class="w about-values-grid">
-      <article class="about-value-card">
+      <article class="about-value-card reveal-from-left">
         <img src="uploads/launch-1.jpg" alt="" loading="lazy">
         <div class="about-value-content">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2"/><path d="M24 3v6M24 39v6M3 24h6M39 24h6"/></svg>
           <h2>Our vision</h2>
           <p><?=h($c['vision']??'A future where every learner can build confidence through science, technology and critical thinking.')?></p>
         </div>
       </article>
-      <article class="about-value-card">
+      <article class="about-value-card reveal-from-right">
         <img src="uploads/WhatsApp Image 2026-11-20 at 19.56.329.jpeg" alt="" loading="lazy">
         <div class="about-value-content">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M12 34l9-10 6 5 11-15"/><path d="M29 14h9v9"/></svg>
           <h2>Our mission</h2>
           <p>To make practical STEM learning accessible, nurture curiosity and help rural learners discover pathways into health, science and innovation.</p>
         </div>
@@ -47,7 +45,7 @@ pagehero('Our story', 'A place for learning to take root.', 'Education, technolo
         <h2>Building the future health workforce.</h2>
         <p><?=h($c['pathways']??'')?></p>
         <p><?=h($c['innovation']??'')?></p>
-        <a class="btn" href="impact.php">See our impact <span aria-hidden="true">→</span></a>
+        <a class="btn" href="impact.php">See our impact</a>
       </div>
       <div class="feature-image">
         <img src="uploads/launch-3.jpg" alt="A community member planting a tree at the Okela launch" loading="lazy">
@@ -60,8 +58,8 @@ pagehero('Our story', 'A place for learning to take root.', 'Education, technolo
     <div class="w">
       <div class="section-heading"><span class="eyebrow">Our values</span><h2>What guides the work.</h2></div>
       <div class="grid">
-        <?php $icons=['flask','book','computer','spark']; foreach (items('values') as $i=>$value): ?>
-          <article class="card"><div class="card-body"><span class="i"><?=site_icon($icons[$i%count($icons)])?></span><h3><?=h($value['title'])?></h3><p><?=h($value['body'])?></p></div></article>
+        <?php foreach (items('values') as $value): ?>
+          <article class="card"><div class="card-body"><h3><?=h($value['title'])?></h3><p><?=h($value['body'])?></p></div></article>
         <?php endforeach; ?>
       </div>
     </div>

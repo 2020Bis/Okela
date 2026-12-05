@@ -29,15 +29,6 @@ foreach ($programs as $program) {
     $filters[$audience] = $label;
 }
 
-function programIconSvg($audience) {
-    if ($audience === 'teachers') {
-        return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h7"/></svg>';
-    }
-    if ($audience === 'careers') {
-        return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>';
-    }
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3"/><path d="M7.5 16h9M9 13h6"/></svg>';
-}
 ?>
 <main><section class="programs-section section-pad">
   <div class="w">
@@ -58,19 +49,20 @@ function programIconSvg($audience) {
           <?php $audience = $programAudiences[$index]; ?>
           <article class="program-card" data-program-audience="<?=h($audience['key'])?>">
             <?php
-              $fallbackImages=['learners'=>'uploads/launch-4.jpg','teachers'=>'uploads/launch-10.jpg','careers'=>'uploads/launch-13.jpg'];
+              $fallbackImages=['learners'=>'uploads/launch-4.jpg','teachers'=>'uploads/launch-7.jpg','careers'=>'uploads/launch-13.jpg'];
               $image=$program['image'] ?: ($fallbackImages[$audience['key']] ?? 'uploads/launch-1.jpg');
+              $fallbackAltImages=['learners'=>'Okela learners sharing a performance at the launch','teachers'=>'A speaker addressing guests at the Okela launch','careers'=>'Community and government representatives at the centre launch'];
+              $imageAlt=$program['image'] ? $program['title'] : ($fallbackAltImages[$audience['key']] ?? 'Okela community members at the centre launch');
             ?>
-            <img class="program-card-image" src="<?=h($image)?>" alt="Okela STEM Center community at the launch" loading="lazy">
+            <img class="program-card-image" src="<?=h($image)?>" alt="<?=h($imageAlt)?>" loading="lazy">
             <div class="program-card-content">
-              <span class="program-icon"><?=programIconSvg($audience['key'])?></span>
               <span class="program-tag"><?=h($audience['label'])?></span>
               <h3><?=h($program['title'])?></h3>
               <?php if (!empty($program['duration'])): ?>
                 <span class="program-duration">Duration: <?=h($program['duration'])?></span>
               <?php endif; ?>
               <p><?=h($program['body'])?></p>
-              <a class="program-link" href="<?=h($program['link'] ?: 'contact.php')?>"><?= $program['link'] ? 'Learn more' : 'Ask about this program' ?> <span aria-hidden="true">→</span></a>
+              <a class="program-link" href="<?=h($program['link'] ?: 'contact.php')?>"><?= $program['link'] ? 'Learn more' : 'Ask about this program' ?></a>
             </div>
           </article>
         <?php endforeach; ?>

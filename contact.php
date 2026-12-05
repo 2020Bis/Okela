@@ -31,7 +31,7 @@ pagehero('Contact us', 'Let’s make something possible.', 'Schools, parents, pa
           <label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           <label for="contact-message">How can we help?</label><textarea id="contact-message" name="message" rows="5" placeholder="Write your message..." required></textarea>
           <input name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>
+          <button class="btn" type="submit">Send message</button>
         </form>
       </div>
     </div>

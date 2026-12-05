@@ -34,7 +34,7 @@ pagehero('Our leadership', 'People who believe in what learners can become.', 'M
     <div class="w">
       <div class="feature-grid">
         <div class="feature-image"><img src="uploads/launch-12.jpg" alt="Community leaders and partners at the centre launch" loading="lazy"></div>
-        <div class="join"><div><h3>Be part of the work.</h3><p>We welcome people and organisations who share our vision for STEM education.</p></div><a class="btn" href="contact.php">Get in touch <span aria-hidden="true">→</span></a></div>
+        <div class="join"><div><h3>Be part of the work.</h3><p>We welcome people and organisations who share our vision for STEM education.</p></div><a class="btn" href="contact.php">Get in touch</a></div>
       </div>
     </div>
   </section>

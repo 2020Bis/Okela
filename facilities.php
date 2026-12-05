@@ -11,8 +11,8 @@ pagehero('Our facilities', 'Space to explore. Room to grow.', 'Hands-on learning
       <div class="section-heading"><span class="eyebrow">Learning spaces</span><h2>Explore the centre.</h2><p>Each space supports practical learning and discovery across science, technology, engineering and mathematics.</p></div>
       <?php if ($facilities): ?>
         <div class="grid">
-          <?php $icons=['flask','microscope','computer','book']; foreach ($facilities as $i=>$facility): ?>
-            <article class="card"><div class="card-body"><span class="i"><?=site_icon($icons[$i%count($icons)])?></span><h3><?=h($facility['name'])?></h3><p><?=h($facility['description'])?></p></div></article>
+          <?php foreach ($facilities as $facility): ?>
+            <article class="card"><div class="card-body"><h3><?=h($facility['name'])?></h3><p><?=h($facility['description'])?></p></div></article>
           <?php endforeach; ?>
         </div>
       <?php else: ?>
@@ -27,7 +27,7 @@ pagehero('Our facilities', 'Space to explore. Room to grow.', 'Hands-on learning
         <span class="eyebrow">Teacher development</span>
         <h2>Equip the people who inspire.</h2>
         <p><?=h($c['teachers']??'We support teachers with practical approaches that bring science to life in the classroom.')?></p>
-        <a class="btn" href="programs.php">View teacher programs <span aria-hidden="true">→</span></a>
+        <a class="btn" href="programs.php">View teacher programs</a>
       </div>
       <div class="feature-image"><img src="uploads/launch-10.jpg" alt="Teachers and community members attending the centre launch" loading="lazy"><div class="feature-note"><b>Learning grows through people</b><span>Supporting educators to make curiosity contagious.</span></div></div>
     </div>
