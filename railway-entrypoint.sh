@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-PORT="${PORT:-10000}"
+PORT="${PORT:-8080}"
 MEDIA_DIR="/var/data/uploads"
 
 mkdir -p "$MEDIA_DIR"

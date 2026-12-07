@@ -7,15 +7,17 @@ RUN apt-get update \
 
 WORKDIR /var/www/html
 COPY . /var/www/html
-COPY render-entrypoint.sh /usr/local/bin/render-entrypoint
+COPY railway-entrypoint.sh /usr/local/bin/railway-entrypoint
 
 RUN sed -ri 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
     && mkdir -p /opt/okela-upload-seed \
-    && cp -a /var/www/html/uploads/. /opt/okela-upload-seed/ \
+    && if [ -d /var/www/html/uploads ]; then cp -a /var/www/html/uploads/. /opt/okela-upload-seed/; fi \
     && rm -rf /var/www/html/uploads \
-    && chmod +x /usr/local/bin/render-entrypoint
+    && apache2ctl -M 2>&1 | grep -q 'mpm_prefork_module' \
+    && ! apache2ctl -M 2>&1 | grep -Eq 'mpm_(event|worker)_module' \
+    && chmod +x /usr/local/bin/railway-entrypoint
 
-ENV PORT=10000
-EXPOSE 10000
+ENV PORT=8080
+EXPOSE 8080
 
-ENTRYPOINT ["render-entrypoint"]
+ENTRYPOINT ["railway-entrypoint"]
