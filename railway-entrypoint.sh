@@ -10,6 +10,11 @@ fi
 # Create the persistent volume directory if it doesn't exist
 mkdir -p /var/data/uploads
 
+# Copy the bundled images into the (possibly empty) persistent directory without overwriting existing files
+if [ -d /opt/okela-upload-seed ]; then
+    cp -an /opt/okela-upload-seed/. /var/data/uploads/
+fi
+
 # Create the symbolic link
 ln -s /var/data/uploads /var/www/html/uploads
 
