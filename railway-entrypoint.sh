@@ -1,19 +1,28 @@
-#!/bin/sh
-set -eu
+#!/bin/bash
+set -e
 
-PORT="${PORT:-8080}"
-MEDIA_DIR="/var/data/uploads"
+# Fix symlink
+UPLOADS_DIR="/var/www/html/uploads"
+DATA_UPLOADS="/var/data/uploads"
 
-mkdir -p "$MEDIA_DIR"
-if [ ! -f /var/data/.okela-media-seeded ]; then
-    cp -a /opt/okela-upload-seed/. "$MEDIA_DIR/"
-    touch /var/data/.okela-media-seeded
+mkdir -p "$DATA_UPLOADS"
+
+if [ -e "$UPLOADS_DIR" ]; then
+    rm -rf "$UPLOADS_DIR"
 fi
-chown www-data:www-data "$MEDIA_DIR"
 
-rm -rf /var/www/html/uploads
-ln -sfn "$MEDIA_DIR" /var/www/html/uploads
-sed -ri "s/^Listen 80$/Listen ${PORT}/" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \\*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
+ln -s "$DATA_UPLOADS" "$UPLOADS_DIR"
 
-exec apache2-foreground
+# Fix Apache MPM
+a2dismod mpm_event mpm_worker 2>/dev/null || true
+a2enmod mpm_prefork
+
+# Set Apache to listen on Railway's PORT
+if [ -n "$PORT" ]; then
+    sed -i "s/Listen 80/Listen $PORT/g" /etc/apache2/ports.conf
+    # Also update any VirtualHost configs
+    find /etc/apache2/sites-enabled -type f -exec sed -i "s/:80/:$PORT/g" {} \;
+fi
+
+# Start Apache
+apache2-foreground
