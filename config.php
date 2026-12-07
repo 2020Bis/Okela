@@ -15,6 +15,8 @@ function ensure($p){
  foreach(['news(id INT AUTO_INCREMENT PRIMARY KEY,title VARCHAR(255),body TEXT,image VARCHAR(255),published TINYINT DEFAULT 1,created DATETIME DEFAULT CURRENT_TIMESTAMP)','gallery(id INT AUTO_INCREMENT PRIMARY KEY,file VARCHAR(255),caption VARCHAR(255),type VARCHAR(10) DEFAULT \'image\',sort INT DEFAULT 0)','facilities(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120),description TEXT,icon VARCHAR(10),sort INT DEFAULT 0)','messages(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120),email VARCHAR(160),message TEXT,created DATETIME DEFAULT CURRENT_TIMESTAMP,is_read TINYINT DEFAULT 0)','admins(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(60) UNIQUE,pass VARCHAR(255))'] as $t)$p->exec("CREATE TABLE IF NOT EXISTS ".$t);
  // Optional first admin: set ADMIN_USER and ADMIN_PASS; only used while the admins table is empty.
  if(getenv('ADMIN_PASS')&&!$p->query("SELECT COUNT(*) FROM admins")->fetchColumn())$p->prepare("INSERT INTO admins(username,pass) VALUES(?,?)")->execute([getenv('ADMIN_USER')?:'admin',password_hash(getenv('ADMIN_PASS'),PASSWORD_DEFAULT)]);
+ $d=$p->prepare("INSERT IGNORE INTO content(k,v) VALUES(?,?)"); // default contact details; Admin edits override them
+ foreach(['address'=>'Okela Primary School, Rarieda, Siaya County, Kenya','phone'=>'+254 700 000 000','email'=>'info@okelastem.org'] as $k=>$v)$d->execute([$k,$v]);
  $p->exec("INSERT IGNORE INTO content(k,v) VALUES('video_file','uploads/okela-story.mp4')"); // default homepage video; Admin upload overrides it
  if($p->query("SELECT COUNT(*) FROM content WHERE k='items_seeded'")->fetchColumn())return;
  $S=[
